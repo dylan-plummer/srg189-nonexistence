@@ -1,0 +1,31 @@
+default(parisizemax,"4G");
+nei(d,x,t)={my(a=x*x~,g,h,G,B);
+ g=if(d%2,(a\d)*(d+1)/2,a\(2*d)+t*d/2)%d;
+ h=x/d; h[1]-=g;
+ G=matrix(30,31); G[1,1]=d; for(i=2,30,G[i,i]=1;G[1,i]=-x[i]); for(i=1,30,G[i,31]=h[i]);
+ B=mathnf(G*d)/d; [B~*B,B]};
+\\ independent: characteristic vectors of norm 6 via lattice 2N+Zc
+charlines(G)={my(c=lift(Mod(G^-1*vector(30,i,G[i,i])~,2)),P,Q,V,R=List());
+ P=mathnf(matconcat([2*matid(30),c]));Q=P~*G*P;
+ V=qfminim(Q,6,,2)[3];
+ for(k=1,#V,my(w=P*V[,k]); if(w~*G*w==6, listput(R,w)));
+ Mat(R)};
+\\ test one order: e first axis
+slicetest(G,V,e,f,p)={my(S=List(),n,H,A,b,Bm,r1,r2);
+ for(k=1,#V,my(v=V[,k],a=v~*G*e,bb=v~*G*f);
+   if(bb==0&&abs(a)==1, listput(S, a*v)));
+ n=#S; H=matrix(n,n,i,j,3*(S[i]~*G*S[j])-1);
+ Bm=matrix(n,n,i,j,H[i,j]==-4);
+ A=matconcat([H; matrix(n,n,i,j,H[i,j]^2); 3*matid(n)+Bm; vector(n,i,1)]);
+ b=concat([vector(n,i,0), vector(n,i,432), vector(n,i,3), [189]])~;
+ r1=matrank(Mod(A,p)); r2=matrank(Mod(matconcat([A,b]),p));
+ [n, if(r2>r1,"INC","CONS"), Bm]};
+run(line,d,t,x)={my(GB=nei(d,x,t),G=GB[1],C,e,f,V,o1,o2);
+ if(matdet(G)!=1,error("det"));
+ V=qfminim(G,3,,2); if(V[2]<3, error("min<3"));
+ C=charlines(G);
+ if(#C!=2, print(line," lines ",#C); return);
+ e=(C[,1]+C[,2])/2; f=(C[,1]-C[,2])/2;
+ o1=slicetest(G,V[3],e,f,1000003); o2=slicetest(G,V[3],f,e,1000003);
+ print(line," lines 2 slice ",o1[1]," ",o2[1]," ",o1[2]," ",o2[2]);
+ if(o1[2]=="CONS", write("cons.txt",[line,1,d,t,x])); if(o2[2]=="CONS", write("cons.txt",[line,2,d,t,x]));};

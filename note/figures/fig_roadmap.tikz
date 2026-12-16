@@ -1,0 +1,32 @@
+\begin{tikzpicture}[
+  font=\small,
+  node distance=4.5mm,
+  step/.style={rectangle,rounded corners=3pt,draw=#1!80!black,fill=#1!10,line width=0.6pt,
+               text width=6.0cm,align=flush center,inner sep=5pt,minimum height=11mm},
+  top/.style={rectangle,rounded corners=3pt,draw=black!60,fill=black!4,line width=0.6pt,
+              text width=12.6cm,align=flush center,inner sep=5pt},
+  chip/.style={rectangle,rounded corners=2pt,fill=#1,text=white,font=\small\bfseries,inner sep=3pt},
+  tag/.style={font=\footnotesize,text=black!55},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.7pt,draw=#1}]
+% common trunk
+\node[top] (g) {a putative $\srg(189,60,27,15)$ gives $189$ vectors of norm $8/3$ spanning $\R^{28}$};
+\node[top,below=of g] (L) {their differences generate an even lattice $L$ of rank $28$ with no roots, and $\det L\in\{9,36\}$};
+\draw[arr=black!60] (g)--(L);
+% left branch
+\node[chip=c9] (h9) at ($(L.south)+(-3.5,-0.95)$) {$\det L=9$};
+\node[step=c9,below=2.5mm of h9] (a9) {glue to a unimodular lattice $N$ of rank $30$ and minimum $3$};
+\node[step=c9,below=of a9] (b9) {its two characteristic lines of norm $6$ pin down a slice of $315$ vectors};
+\node[step=c9,below=of b9] (c9) {none of the $82\,323\,107$ lattices of Chenevier--Ta\"ibi has a solvable slice};
+% right branch
+\node[chip=c36] (h36) at ($(L.south)+(3.5,-0.95)$) {$\det L=36$};
+\node[step=c36,below=2.5mm of h36] (a36) {harmonic theta series fix the shortest shells and their moments};
+\node[step=c36,below=of a36] (b36) {a fourth-moment identity becomes quartic equations over $\F_3$ in rank $28$};
+\node[step=c36,below=of b36] (c36) {none of the $36$ lattices of Bacher--Venkov has a solution};
+\draw[arr=black!60] (L.south) -- ++(0,-3mm) -| (h9.north);
+\draw[arr=black!60] (L.south) -- ++(0,-3mm) -| (h36.north);
+\foreach \x/\y in {a9/b9,b9/c9}{\draw[arr=c9] (\x)--(\y);}
+\foreach \x/\y in {a36/b36,b36/c36}{\draw[arr=c36] (\x)--(\y);}
+\node[tag,anchor=east] at (a9.west) {\S4\ };
+\node[tag,anchor=west] at (a36.east) {\ \S5};
+\node[tag,anchor=west] at (b36.east) {\ \S6};
+\end{tikzpicture}

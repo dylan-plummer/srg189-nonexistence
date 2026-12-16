@@ -1,0 +1,7 @@
+a 78414 pairs, 156828 immediate, 0 branched, 0 modular
+610673 0 15711 1 50001
+613541 1 474 1 626
+614915 1 15 1 15
+614917 1 50002 1 50002
+b 10952 pairs, 21833 immediate, 64 branched, 7 modular
+Seven exact left certificates over F_101 checked.

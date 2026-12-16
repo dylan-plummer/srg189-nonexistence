@@ -1,0 +1,496 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={There is no strongly regular graph with parameters (189,60,27,15)},pdfauthor={Dylan Plummer}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[section]{placeins}
+% Okabe--Ito colors for the two determinant cases
+\definecolor{c9}{HTML}{0072B2}\definecolor{c36}{HTML}{D55E00}
+\setlength{\emergencystretch}{1.5em}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\pg}{pg}
+
+\title[There is no srg(189,60,27,15)]{There is no strongly regular graph with parameters $(189,60,27,15)$}
+\author{Dylan Plummer}
+\address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
+\email{dylan.plummer@case.edu}
+\date{Draft, 16 December 2026}
+
+\subjclass[2020]{05E30, 11H06, 11F27, 05B25}
+\keywords{strongly regular graph, partial geometry, nonexistence, unimodular lattice, theta series, discriminant form}
+
+\begin{document}
+
+\begin{abstract}
+We prove that no strongly regular graph has parameters $(189,60,27,15)$, and hence none has the complementary parameters $(189,128,82,96)$ of the point graph of a partial geometry $\pg(8,15,6)$; both sets were open in Brouwer's table. The $15$-eigenspace of such a graph would carry an even lattice of rank $28$ with no roots and determinant $9$ or $36$. In the first case it glues to a unimodular lattice of rank $30$ whose two characteristic lines of norm six locate the vertex vectors in a slice of $315$ vectors, and in none of the $82\,323\,107$ lattices of the Chenevier--Ta\"ibi classification does that slice contain them. In the second case harmonic theta series fix the short shells of the dual lattice and their moments; a fourth-moment identity modulo three becomes a system of quartic equations on a hyperplane of a unimodular lattice of rank $28$ without roots, and linearization with a short enumeration excludes all $36$ relevant lattices of Bacher and Venkov.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\begin{theorem}\label{thm:main}
+There is no strongly regular graph with parameters $(189,60,27,15)$, and hence none with parameters $(189,128,82,96)$.
+\end{theorem}
+
+The point graph of a partial geometry $\pg(s,t,\alpha)$ is strongly regular with parameters $\bigl((s+1)(st+\alpha)/\alpha,\ s(t+1),\ s-1+t(\alpha-1),\ (t+1)\alpha\bigr)$~\cite{Bose63,BvM}. For $(s,t,\alpha)=(8,15,6)$ these are the second parameters above. Hence:
+
+\begin{corollary}
+There is no partial geometry $\pg(8,15,6)$, and hence no partial geometry $\pg(15,8,6)$, its dual.
+\end{corollary}
+
+Both parameter sets were marked open in Brouwer's table~\cite{BrTab} on 16 December 2026, with the comment ``$\pg(8,15,6)$?'' on the complementary row. They are feasible in the usual sense:
+\begin{itemize}
+\item the eigenvalues $15$ and $-3$ have integral multiplicities $28$ and $160$;
+\item the Krein conditions~\cite{Del73} hold;
+\item the absolute bound~\cite{DGS77,Neu81} holds, since $189\le 28\cdot31/2$.
+\end{itemize}
+The proof uses only the parameters. It makes no assumption on automorphisms, cliques or other substructures.
+
+The vertex vectors in the $15$-eigenspace generate a lattice. Bannai, Munemasa and Venkov~\cite{BMV04} used lattices of this kind, together with their theta series, to exclude tight spherical designs. The method has since been applied to strongly regular graphs~\cite{Koval,KP225,PK}. Our argument follows this route but finishes in a different way. In both cases that remain after the discriminant-form analysis, the finite step is carried out over a complete classification of unimodular lattices: of rank $30$ by Chenevier and Ta\"ibi~\cite{CT}, and of rank $28$ without roots by Bacher and Venkov~\cite{BV}.
+
+Figure~\ref{fig:roadmap} shows the structure of the argument.
+\begin{itemize}
+\item \emph{Sections~\ref{sec:lattice} and~\ref{sec:roots}.} A maximal even lattice $L$ containing the differences of vertex vectors has determinant $9$ or $36$. It has no roots: a root would force a $2$-regular graph on $36$ vertices whose cycles we can exclude.
+\item \emph{Section~\ref{sec:det9}, determinant nine.} Two orthogonal vectors of norm three glue $L$ to a unimodular lattice $N$ of rank $30$. In $N$ the characteristic vectors of norm six determine these two vectors, and hence a finite slice containing the vertex vectors.
+\item \emph{Section~\ref{sec:theta}, determinant thirty-six.} Contracting harmonic coset theta series against those of small root lattices gives scalar modular forms of weight $26$. This fixes the shortest shells of $L^*$ and gives an exact fourth-moment identity.
+\item \emph{Section~\ref{sec:ternary}.} Modulo three the identity becomes a degree-four condition on a hyperplane in a unimodular lattice of rank $28$. A tensor identity of these lattices lowers its degree.
+\end{itemize}
+All computations were replayed in full, and the main steps were recomputed by separately written programs (see Data and verification).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_roadmap.tikz}
+\caption{Structure of the proof. The two branches correspond to the two possible determinants of the lattice $L$ of Section~\ref{sec:lattice}. Each ends in a complete classification of unimodular lattices.}
+\label{fig:roadmap}
+\end{figure}
+
+Throughout, \emph{norm} means squared length. A \emph{line} on a shell is a pair $\pm v$, counted once.
+
+\section{The lattice of differences}\label{sec:lattice}
+
+Suppose $A$ is the adjacency matrix of an $\srg(189,60,27,15)$. Then $A^2=45I+12A+15J$, so the restricted eigenvalues are $15$ and $-3$, with multiplicities $28$ and $160$. Let $E_{15}$ be the idempotent of the eigenvalue $15$. Choose vectors $p_1,\dots,p_{189}$ spanning $\R^{28}$ with Gram matrix
+\[
+ A+3I-\tfrac13J=18E_{15}.
+\]
+Then
+\[
+ p_i^2=\tfrac83,\qquad \sum_ip_i=0,\qquad \sum_ip_ip_i\tr=18I,\qquad (p_i,p_j)\in\{\tfrac23,-\tfrac13\}\quad(i\ne j).
+\]
+The differences $p_i-p_j$ have norm $4$ or $6$, and $3p_1$ has norm $24$. Together they generate an even lattice of full rank that pairs integrally with $p_1$, hence with every $p_i$. Enlarge it to an even lattice $L$ that is maximal with this property; the process terminates because the determinant decreases.
+
+In the discriminant form $D=L^*/L$ we take norms modulo $2\Z$ and pairings modulo $\Z$~\cite{Nikulin}. All $p_i$ lie in one class $p$, of order three and norm $2/3$. Since this norm is nondegenerate on $\langle p\rangle$, the class splits off orthogonally. Its complement $p^\perp$ contains no nonzero isotropic class: adjoining a lift of one would contradict maximality.
+
+\begin{lemma}\label{lem:lower}
+Let $y\in L^*$ be nonzero. Then
+\begin{equation}\label{eq:lower}
+ y^2\ge 16/9\quad\text{if }[y]\perp p,\qquad y^2\ge 7/3\quad\text{otherwise}.
+\end{equation}
+If $[y]\perp p$, then moreover $18y\in L$ and $9y^2\in\Z$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda_i=(y,p_i)$. The vector $\lambda$ is a $15$-eigenvector of $A$ with sum zero and square sum $18y^2$.
+
+Suppose first that $[y]\perp p$. Then every $\lambda_i$ is an integer. A positive entry needs a neighbor sum of at least $15$, so the positive entries sum to at least $16$. Hence $\sum|\lambda_i|\ge32$ and $18y^2=\sum\lambda_i^2\ge32$. Also $18y=\sum_i\lambda_ip_i\in L$. Finally $\sum\lambda_i^2\equiv\sum\lambda_i=0\pmod2$, so $9y^2\in\Z$.
+
+Otherwise, after a possible sign change, every $\lambda_i$ lies in $\Z-\frac13$. Then $(\lambda_i+\frac13)(\lambda_i-\frac23)\ge0$ for each $i$, and summing gives $18y^2\ge42$.
+\end{proof}
+
+\begin{proposition}\label{prop:disc}
+$D=\langle p\rangle\perp\langle b\rangle\perp D_2$, where $b$ has order three. Exactly one of the following holds:
+\begin{itemize}
+\item $\det L=9$, with $b^2=2/3$ and $D_2=0$;
+\item $\det L=36$, with $b^2=4/3$ and $D_2\cong(\Z/2)^2$, every nonzero class of $D_2$ having norm $1$.
+\end{itemize}
+In particular, every rational basis of $L\otimes\Q$ has a square Gram determinant.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:lower} the exponent of $p^\perp$ divides $18$.
+
+\emph{The $3$-part.} If $[y]$ lies in the $3$-part, then $9y\in L$, so $81y^2$ is even; as $9y^2$ is an integer, it is even. So $3[y]$ is isotropic and hence zero. The anisotropic ternary part therefore has dimension at most two over $\F_3$, since a quadratic form over $\F_3$ in three or more variables is isotropic by the Chevalley--Warning theorem~\cite[Ch.~I]{Serre}.
+
+\emph{The $2$-part.} It has exponent two and integral norms, so its bilinear form is alternating and every nonzero class has norm $1$. If it had dimension at least four, it would contain two independent orthogonal classes, and their sum would be isotropic. Hence it has dimension zero or two.
+
+\emph{Gauss sums.} By Milgram's formula~\cite{MH} the normalized Gauss sum of $D$ is $\exp(2\pi i\cdot28/8)=-1$. The factor $\langle p\rangle$ contributes $i$. The binary part contributes $1$ or $-1$. An anisotropic ternary line contributes $i$ or $-i$, according as its norm is $2/3$ or $4/3$, and an anisotropic ternary plane contributes $-1$. The only products equal to $-1$ are the two listed.
+\end{proof}
+
+\section{No roots}\label{sec:roots}
+
+\begin{lemma}\label{lem:roots}
+No vector $r$ of norm two pairs integrally with all the $p_i$. In particular $L$ has minimum at least four.
+\end{lemma}
+
+\begin{proof}
+The entries $s_i=(r,p_i)$ form a $15$-eigenvector with square sum $36$, so their positive part sums to at most $18$. An entry of absolute value at least two would need a neighbor sum of absolute value at least $30$. Hence there are two sets $P_\pm$ of size $18$ carrying the entries $\pm1$, and $s_i=0$ elsewhere.
+
+\emph{The graph $X$.} On $P_+\cup P_-$ let $X$ have the nonedges inside each part and the edges across. A vertex has $15$ more original neighbors in its own part than in the other, so $X$ is $2$-regular. The signed vectors $s_ip_i$ have Gram matrix
+\begin{equation}\label{eq:cycles}
+ \mathcal L_X+\tfrac12J+\tfrac16ss\tr,
+\end{equation}
+where $\mathcal L_X$ is the Laplacian of $X$ and $s$ is restricted to $P_+\cup P_-$.
+
+\emph{No mixed triangle.} Let $ij$ be a cross edge of $X$. Then $r'=r-s_ip_i-s_jp_j$ again has norm two and integral contacts. A common $X$-neighbor $k$ of $i$ and $j$ would give $(r',s_kp_k)=2$, which is impossible by the first paragraph.
+
+\emph{Counting cycles.} Call a cycle of $X$ balanced if its sign sum vanishes, and let $m$ be the number of cycles. Restricting the last two terms of~\eqref{eq:cycles} to the constants on cycles, the rank of~\eqref{eq:cycles} is $37-m$ if every cycle is balanced and $38-m$ otherwise. Since the rank is at most $28$, this leaves two cases.
+
+\emph{Some cycle unbalanced.} Then $m\ge10$, so at least four cycles are triangles, and these are pure. Orient each cycle and write $\mathrm{next}(i)$ for the successor of $i$. The configuration is realized by
+\[
+ s_ip_i=\tfrac12r+s_i\eta+\xi_i-\xi_{\mathrm{next}(i)},
+\]
+with $\eta^2=\frac16$, orthonormal $\xi_i$, and the three kinds of summand mutually orthogonal. A pure triangle recovers $\eta$ in the span of the $p_i$, so the realization transfers isometrically to the original space.
+
+For each of the $153$ remaining vertices $z$, the number $g_z=\frac13+(\eta,p_z)$ is the fraction of a fixed pure triangle adjacent to $z$; inside, $(\eta,p_i)=\frac16$. Centering and tightness give $\sum_zg_z=45$ and $\sum_zg_z^2=15$, so $\sum_z3g_z(3g_z-1)=0$. Since $3g_z\in\{0,1,2,3\}$, every $g_z$ is $0$ or $\frac13$, and the zeros form a set $P_0$ of size $18$.
+
+The vectors $3\eta\pm\frac12r$ have contact vectors $\one_{P_\pm}-\one_{P_0}$. So the differences of the indicator vectors of $P_+$, $P_-$ and $P_0$ are $15$-eigenvectors. Each vertex of these three parts therefore has some number $b_i$ of neighbors in each other part and $15+b_i$ in its own, so $b_i\le2$. Project the $54$ vectors off $r$ and $\eta$, removing $\eta\pm\frac12r$ or $-2\eta$. The residual Gram matrix has diagonal $2$, entries $-1$ on nonedges within a part, $1$ on edges across, and $0$ elsewhere. Its squared Frobenius norm is $\sum_i(6+b_i)\le432$ and its trace is $108$. So its rank is at least $108^2/432=27$, while it lives in dimension $26$.
+
+\emph{Every cycle balanced.} Then $m\ge9$, which forces nine squares. Since $18r=\sum_is_ip_i$, the vector $r$ is rational in the space of $L$. Take $r$ together with three consecutive vectors $s_ip_i-\frac12r$ from each square. Their Gram matrix is $2$ for $r$, plus nine Cartan blocks of type $A_3$ plus the restricted $\frac16ss\tr$. Against the inverse Cartan matrix, three consecutive signs have quadratic value $1$ for a square with alternating signs and $2$ for a square with sign pattern $++--$. If $\ell$ squares are of the second kind, the Gram determinant of these $28$ rational vectors is
+\[
+ 2\cdot4^9\bigl(1+\tfrac{9+\ell}6\bigr)=4^9\,\frac{15+\ell}3 .
+\]
+This is never a rational square for $0\le\ell\le9$, contradicting Proposition~\ref{prop:disc}.
+\end{proof}
+
+\section{Determinant nine}\label{sec:det9}
+
+Suppose $\det L=9$. Take orthogonal vectors $e,f$ of norm three perpendicular to $L$. Adjoin $p_1+\frac13e$ and $\tilde b+\frac13f$ to $L\perp\Z e\perp\Z f$, where $\tilde b$ is any lift of $b$. The result $N$ is integral of index nine over the starting lattice, hence unimodular of rank $30$. We call $\pm e,\pm f$ the \emph{axes} of $N$.
+
+\begin{lemma}\label{lem:N}
+$N$ has minimum three, so it is odd and has no vectors of norm one or two. In particular its root system is empty.
+\end{lemma}
+
+\begin{proof}
+A vector of $N$ whose $L^*$-component has a $p$-component has $L^*$-part of norm at least $7/3$ by~\eqref{eq:lower}. Since that norm is $2/3$ or $4/3$ modulo two, it is at least $8/3$. A pure nonzero $b$-class likewise has norm at least $8/3$. In both cases the axes contribute at least $\frac13$ more. For the zero class use Lemma~\ref{lem:roots}.
+\end{proof}
+
+A vector $c\in N$ is \emph{characteristic} if $(c,z)\equiv z^2\pmod 2$ for every $z\in N$; the characteristic vectors form one coset of $2N$~\cite{MH}. Checking the generators shows that $e+f$ and $e-f$ are characteristic of norm six.
+
+\begin{lemma}\label{lem:char}
+$N$ has exactly two characteristic lines of norm six, namely those of $e\pm f$. Their half sum and half difference recover the axes.
+\end{lemma}
+
+\begin{proof}
+Let $c,c'$ span distinct characteristic lines of norm six. Then $c-c'\in2N$, so $\frac12(c\pm c')\in N$. These two vectors have norms summing to six and are nonzero, so each has norm three, and $(c,c')=0$. A third such line is impossible: the two half sums sharing one line would pair to $6/4$.
+\end{proof}
+
+For each choice of first axis, consider the slice
+\[
+ \mathcal V=\{v\in N:\ v^2=3,\ (v,e)=1,\ (v,f)=0\}.
+\]
+Negating the first axis only negates the slice. For one of the two orders, $\mathcal V$ contains the $189$ vectors $p_i+\frac13e$. For $v\in\mathcal V$ put $v'=v-\frac13e$ and $H_{vw}=3(v',w')=3(v,w)-1$. The diagonal of $H$ is eight. Distinct $v,w$ have pairing $-1$, $0$ or $1$ by the minimum applied to $v\pm w$, so $H_{vw}\in\{-4,-1,2\}$. Put $\Omega_{vw}=[H_{vw}=-4]$. The indicator $z$ of the vertex vectors must satisfy
+\begin{equation}\label{eq:slice}
+ Hz=0,\qquad H^{\circ2}z=432\cdot\one,\qquad (3I+\Omega)z=3\cdot\one,\qquad \textstyle\sum_vz_v=189 .
+\end{equation}
+The first two equations are centering and tightness, since $9\cdot18\cdot(v')^2=432$. The third follows from the other three and the entrywise identity $H^{\circ2}=H+2J+54I+18\Omega$.
+
+\begin{proposition}\label{prop:det9}
+For no unimodular lattice of rank $30$ with empty root system and no vectors of norm one, and for neither order of its axes, does~\eqref{eq:slice} have a $0/1$ solution.
+\end{proposition}
+
+\begin{proof}[Computation]
+By~\cite[Theorem~B]{CT} there are exactly $82\,323\,107$ isometry classes of such lattices, and~\cite{CTdata} gives a representative of each as a Kneser neighbor~\cite{Kneser} of $\Z^{30}$. File $a$ (\texttt{X30\_no1\_empty\_trivaut}) holds the classes with trivial reduced isometry group. File $b$ holds the entries with empty root system of \texttt{X30\_no1\_empty\_A1\_A2\_nontrivaut}. The two counts sum to the total of Theorem~B.
+
+In each lattice we enumerate the characteristic vectors of norm six and, when there are exactly two lines, the slice for both orders; Appendix~\ref{app:enum} describes the enumeration. Every slice examined has size $315$.
+\[
+\begin{array}{crrrrrr}
+ \toprule
+ &\text{classes}&\ge1\text{ line}&2\text{ lines}&\multicolumn{3}{c}{\text{orders excluded by}}\\
+ \cmidrule(l){5-7}
+ & & & &\text{propagation}&\text{branching}&\F_{101}\\
+ \midrule
+ a&81\,706\,477&4\,429\,936&78\,414&156\,828&0&0\\
+ b&616\,630&92\,488&10\,952&21\,833&64&7\\
+ \bottomrule
+\end{array}
+\]
+
+\emph{Solving.} In the third equation of~\eqref{eq:slice}, a selected neighbor forces a vertex out, and fewer than three possible neighbors force it in. Once a vertex is fixed, the rest of its neighbor sum has a known demand. Propagate at both ends of the available range and reject demands outside it; branch on an undecided vertex if necessary. If this finds a solution of the third equation, or exceeds $50\,000$ nodes, test all equations by elimination modulo $101$ on the original slice. Each of the seven resulting systems is inconsistent, with an explicit left certificate. Their source lines in file $b$ are $610673$, $613541$, $614915$ and $614917$; the last three contribute both orders.
+\end{proof}
+
+\begin{remark}\label{rem:modp}
+Apart from five lattices, the full system~\eqref{eq:slice} is already inconsistent modulo the prime $1\,000\,003$, which rules out integer solutions without the propagation. The exceptions are the lattices at source lines $610978$, $611391$, $613992$, $613993$ and $614918$ of file $b$. There the system is consistent over $\Q$ for both orders, so the propagation is needed. For the first three the rational solution is unique and is not a $0/1$ vector.
+\end{remark}
+
+This finishes the case $\det L=9$.
+
+\section{Determinant thirty-six: theta series and moments}\label{sec:theta}
+
+Suppose $\det L=36$, and let $u$ range over the three nonzero classes of $D_2$. We use the following shells of $L^*$, with all allowed signs independent. By the norms of the classes, Lemma~\ref{lem:lower} and Lemma~\ref{lem:roots}, the displayed norms are the least possible positive ones, and higher norms in each class differ from them by positive even integers. The $36$ classes of $D$ are exactly the classes listed.
+\[
+\begin{array}{ccccccccc}
+ \toprule
+ \text{shell}& A&P&Q&Y&Z&W&R&B\\
+ \midrule
+ \text{class}&0&\pm p&\pm b+u&u&\pm p\pm b&\pm p\pm b+u&\pm p+u&\pm b\\
+ \text{norm}&4&8/3&7/3&3&4&3&11/3&10/3\\
+ \bottomrule
+\end{array}
+\]
+We use the letters for the shells themselves. For a fixed harmonic homogeneous polynomial $F$ of degree $j\in\{0,2,4\}$ and a shell $X$, write $\sigma_X=\sum_{x\in X}F(x)$, summed over the vectors of the shell including both signs; for $j=0$ take $F=1$.
+
+\begin{lemma}\label{lem:theta}
+For $j=0$,
+\[
+ (\sigma_A,\sigma_P,\sigma_Q,\sigma_Y,\sigma_Z,\sigma_W,\sigma_R,\sigma_B)=(32508,378,216,2184,131544,9072,63504,6048).
+\]
+For $j=2$ this vector is proportional to $(-\frac32,-\frac12,\frac14,\frac34,3,-\frac32,\frac32,1)$. For $j=4$ one has $\sigma_Y=3(\sigma_P-\sigma_Q)$.
+\end{lemma}
+
+\begin{proof}
+Use the coset theta series $\theta_{L+d,F}=\sum_{x\in L+d}F(x)q^{x^2/2}$ with $q=e^{2\pi i\tau}$. They form a vector-valued modular form of weight $14+j$ for the Weil representation of $D$~\cite[Theorem~4.1]{Borcherds}. We contract them with theta series of lattices whose discriminant forms are opposite to $D$. Root lattices are in the norm-two convention, and $(2)$ denotes scaling of the bilinear form by two. We use three tests:
+\begin{enumerate}
+\item[(i)] $A_2(2)\perp A_2$, with $p$ matched to the ternary part of the first factor, $b$ to the second factor, and $D_2$ to the binary part of the first;
+\item[(ii)] both even extensions $L_\pm=L+\Z(p\pm b)$ (adjoining a lift of the class), each with discriminant form $D_2$ and matched to $D_4$, the two contractions being added;
+\item[(iii)] $D_4\perp E_6\perp A_2$, matched respectively to $D_2$, $p$ and $b$.
+\end{enumerate}
+These matchings negate norms modulo two. For example, the ternary generator of $A_2(2)$ has norm $4/3$, and every nonzero binary class has norm $1$. In test~(ii) the ternary classes of $L_\pm^*$ are exactly the multiples of $p\pm b$.
+
+\emph{Building the forms.} For each factor of the matching lattice, start from its theta vector of weight $w_i$ (half its rank). Apply $k_i$ successive Serre derivatives $\mathcal D_w=q\,\frac{d}{dq}-\frac{w}{12}E_2$, each raising the weight by two~\cite[\S5.1]{Zagier}. Contract by summing products over matched classes, and multiply by the normalized Eisenstein series $E_\kappa$, where
+\[
+ \kappa=12-j-\sum_iw_i-2\sum_ik_i\ge0,\qquad \kappa\ne2,\qquad E_0=1.
+\]
+This is a scalar modular form of weight $26$ for $\mathrm{SL}_2(\Z)$, for the following reasons.
+\begin{itemize}
+\item The phases cancel under translation.
+\item Under inversion, the finite Fourier matrices of the two opposite discriminant forms cancel on contraction.
+\item The total rank is a multiple of eight.
+\item The Serre derivative intertwines the transformation law at weight two higher.
+\end{itemize}
+Every series is holomorphic at infinity.
+
+\emph{The functional.} The modular forms of weight $26$ are spanned by $E_{26}$ and the cusp form $\Delta E_{14}=q-48q^2+\cdots$~\cite[Ch.~VII]{Serre}. So for any such form $f=\sum f_nq^n$,
+\[
+ f_2+48f_1-\bigl([q^2]E_{26}+48[q]E_{26}\bigr)f_0=0 .
+\]
+A nonzero vector on one of our eight shells first contributes at $q^2$ or later. The table gives, for each contributing class, three times the norms of the matched classes, then the multiplicity after a vertical bar; a dash means no contribution through $q^2$. Column~(ii) already adds the two extensions.
+\[
+\begin{array}{cccc}
+ \toprule
+ \text{shell}&\text{(i)}&\text{(ii)}&\text{(iii)}\\
+ \midrule
+ A&(0,0\mid1)&(0\mid2)&(0,0,0\mid1)\\
+ P&(4,0\mid3)&-&(0,4,0\mid27)\\
+ Q&(3,2\mid6)&-&(3,0,2\mid24)\\
+ Y&(3,0\mid2)&(3\mid16)&(3,0,0\mid8)\\
+ Z&-&(0\mid1)&-\\
+ W&(1,2\mid3)&(3\mid8)&-\\
+ R&(1,0\mid1)&-&-\\
+ B&(0,2\mid3)&-&(0,0,2\mid3)\\
+ \bottomrule
+\end{array}
+\]
+For instance, each nonzero class of $D_4$ has eight vectors of norm one. In $A_2(2)^*$ a class mixing the binary and ternary parts has one shortest vector, of norm $1/3$. An entry $(r_i\mid\mu)$ has coefficient
+\[
+ \mu\prod_i\prod_{h=0}^{k_i-1}\frac{2r_i-w_i-2h}{12}.
+\]
+For $j=0$ also include the origin. For $A_2(2)$, $A_2$, $D_4$ and $E_6$ the zero-class coefficients through $q^2$ are $(1,0,6)$, $(1,6,0)$, $(1,24,24)$ and $(1,72,270)$. Apply the derivatives before taking the linear combination, and double the origin term for test~(ii).
+
+\emph{Solving.} Taking all allowed $k_i\ge0$ gives rational matrices of ranks $8$, $7$ and $6$ for $j=0,2,4$, including an extra column for the origin when $j=0$. Row reduction gives the three assertions.
+\end{proof}
+
+From now on take one vector from each line of $P$, $Q$ and $Y$; there are $189$, $108$ and $1092$ of them. In particular $P$ consists exactly of the vertex vectors up to sign. The degree-two harmonic moments of $P$ vanish by tightness, so by Lemma~\ref{lem:theta} those of $Q$ and $Y$ vanish too. The second moment matrices are therefore scalar, and their traces give $18I$, $9I$ and $117I$.
+
+\begin{corollary}\label{cor:four}
+For every $v\in\R^{28}$,
+\begin{equation}\label{eq:four}
+ \sum_{y\in Y}(y,v)^4=3\Bigl(\sum_{x\in P}(x,v)^4-\sum_{x\in Q}(x,v)^4\Bigr)+27(v^2)^2 .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:fourmod}
+ \sum_{y\in Y}\prod_{j=1}^4(y,z_j)\equiv0\pmod 3\qquad(z_1,\dots,z_4\in L).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The difference of the two sides of~\eqref{eq:four} has no harmonic part of degree four, by Lemma~\ref{lem:theta}. Its degree-two harmonic part vanishes, by the second moments and the fixed norm on each shell. For the radial part, double contraction gives $1092\cdot9-3(189\cdot\frac{64}9-108\cdot\frac{49}9)=7560$, and $7560\cdot3/(28\cdot30)=27$.
+
+Now polarize over the rationals before reducing modulo three. The radial term contributes $9$ times the sum of the three products of pairings, and $P,Q\subset L^*$.
+\end{proof}
+
+\section{A ternary hyperplane in rank 28}\label{sec:ternary}
+
+\emph{The lattices.} The lattice $L_+$ is even of determinant four, and its dual consists of the classes $t(p+b)+u$ with $t\in\F_3$ and $u\in D_2$, now including $u=0$. By the shells above, $L_+^*$ has minimum at least three. Adjoining any nonzero binary class to $L_+$ gives an odd unimodular lattice $\Lambda$ of rank $28$ with even sublattice $L_+$ and minimum at least three. Choose a class represented in $Y$, so that the minimum is exactly three.
+
+By~\cite{BV} (see also~\cite{Martinet}, Theorem~3) there are $38$ such lattices: $36$ general and $2$ exceptional. The exceptional ones have a characteristic vector of norm four, whose half has norm one in the shadow $L_+^*\setminus\Lambda$~\cite{CS90}, so only the general ones are relevant. By~\cite[Proposition~4]{Martinet} each general lattice has $1120$ lines of norm three in $\Lambda$ and $3360$ in $L_+^*$. We number the $36$ general lattices as \emph{inputs} $1$--$33$, $36$, $37$, $38$, following the order of the $38$ records of~\cite{AC} with the exceptional records $34$ and $35$ removed.
+
+Put $\gamma=3p_1\in L$. Then $\gamma^2=24$, and $\gamma$ pairs with a lift of $p+b$ to $2\pmod 3$; in particular $\gamma\notin3\Lambda$. On $L_+$, the kernel of pairing with $\gamma$ modulo three is exactly $L$. On the norm-three vectors of $L_+^*$, the same kernel selects exactly $Y$. Since $2\Lambda\subset L_+$, the reductions of $L$ fill $\gamma^\perp$ in $\Lambda/3\Lambda$.
+
+\emph{Coordinates.} Use a basis of $\Lambda$ with Gram matrix $G$. For the $3360$ lines of $L_+^*$, let $V$ be the matrix whose rows are the coordinates of $2y$ in $\Lambda$; this is integral because $2\Lambda\subset L_+$. Choose an integer matrix $M$, invertible modulo three, with
+\[
+ G'=M\tr G^{-1}M\equiv I\pmod 3,\qquad U=VM.
+\]
+This is a change of basis on covectors. The equations below hold for any such $M$, but the linear elimination later in this section depends on the basis; ours is built by Gram--Schmidt over $\F_3$ from pseudorandom vectors with entries in $\{-1,0,1\}$ (seed $189$).
+
+Write $G\gamma\equiv Ma\pmod 3$. Then $a\ne0$ and $a\tr a=0$ over $\F_3$. A vector $z$ with $Gz\equiv Mx$ is perpendicular to $\gamma$ modulo three exactly when $a\tr x=0$. Regard a row $v$ of $U$ as a linear functional, and let $U_a$ be the set of rows with $va\equiv0\pmod 3$. The graph forces
+\begin{align}
+ \#U_a=1092,\qquad U_a\tr U_a&=468G',\label{eq:mom}\\
+ \sum_{v\in U_a}\prod_{j=1}^4(vx_j)&=0\ \text{ in }\F_3\qquad(x_j\in a^\perp).\label{eq:rest}
+\end{align}
+The matrix identity in~\eqref{eq:mom} holds over the integers; it is the second moment $117I$ applied to doubled vectors. Equation~\eqref{eq:rest} is~\eqref{eq:fourmod}, since two is a unit modulo three.
+
+\emph{Lowering the degree.} Write $I$ for the standard pairing on $\F_3^{28}$ and $T_j=\sum_{v\in U}v^{\otimes j}$ over $\F_3$, summed over all $3360$ rows.
+
+\begin{lemma}\label{lem:tensor}
+For each of the $36$ general lattices,
+\begin{equation}\label{eq:tensor}
+ T_4=0,\qquad T_6(x_1,\dots,x_6)=\sum_{i<j}I(x_i,x_j)\,S(x_1,\dots,\widehat{x_i},\dots,\widehat{x_j},\dots,x_6)
+\end{equation}
+for a symmetric four-linear form $S$. Consequently, if the graph exists, the bilinear form $\beta_a(x,y)=S(a,a,x,y)$ vanishes on $a^\perp$.
+\end{lemma}
+
+\begin{proof}
+The identities~\eqref{eq:tensor} are verified by computation. Here is a recipe for $S$, writing subscripts for basis indices and $T=T_6$:
+\begin{itemize}
+\item Set the entries with an index repeated three or more times to zero.
+\item For distinct $i,j,k,l$, put $S_{ijkl}=T_{ijklhh}$ with $h$ outside the four.
+\item For fixed distinct $i,j$, determine $S_{ijkk}$ from the pair sums $S_{ijkk}+S_{ijll}=T_{ijkkll}$.
+\item Solve the triangle sums $S_{iijj}+S_{iikk}+S_{jjkk}=T_{iijjkk}$, setting $S_{1122}=0$. A common shift of the $S_{iijj}$ changes no triangle sum; it changes $S$ by a multiple of the symmetrized $I\otimes I$, which does not affect $\beta_a$ on $a^\perp$ because $a$ is isotropic.
+\end{itemize}
+The identity is checked on all $994\,266$ multisets of six indices with no index more than twice. For an index repeated three or more times, the left side reduces by $t^3=t$ to an entry of $T_4$ or of $T_2=U\tr U=1440G'\equiv0$. On the right, the terms with a remaining triple vanish, and the others occur with multiplicity divisible by three.
+
+Use $1-(va)^2$ as the indicator of $va=0$. Then~\eqref{eq:rest} and~\eqref{eq:tensor} give $T_6(a,a,x_1,\dots,x_4)=0$ for $x_j\in a^\perp$. Since $a$ is isotropic, the only surviving terms are the six products of a pairing $I(x_i,x_j)$ with $\beta_a$ on the other two arguments. The pairing restricted to $a^\perp$ has rank $26$, so take a diagonal basis of it.
+\begin{itemize}
+\item Evaluating at $i,i,j,k$, with three distinct indices and $I_{ii}\ne0$, kills every off-diagonal entry of $\beta_a$.
+\item Evaluating at $i,i,j,j$ gives $I_{ii}(\beta_a)_{jj}+I_{jj}(\beta_a)_{ii}=0$. Using three nonisotropic basis vectors kills each diagonal entry.
+\item The entries involving the radical $a$ vanish by pairing with a nonisotropic vector.
+\end{itemize}
+\end{proof}
+
+\emph{The linear calculation.} Write $\epsilon_i$ for the coordinate vectors. By Lemma~\ref{lem:tensor} the vector $a$ satisfies the quartic equations
+\begin{equation}\label{eq:plucker}
+ \beta_a(a_i\epsilon_j-a_j\epsilon_i,\ a_k\epsilon_l-a_l\epsilon_k)=0\qquad(i<j,\ k<l),
+\end{equation}
+of which we keep the $51\,156$ with $i\le k$ and $j\le l$. Also impose $a\tr a=0$, and multiply it by each $a_ia_j$; this gives $51\,563$ rows in all. Over $\F_3$, replace $a_i^3$ by $a_i$ and treat the resulting monomials as independent unknowns, as in the linearization method of~\cite{CKPS}: there are $30\,681$ monomials of degree four and $406$ of degree two. Any solution gives a solution of this linear system.
+
+\emph{Inputs $37$ and $38$.} These use $406$ further rows from~\eqref{eq:mom}. Lift the $a_i$ to $\{0,1,-1\}$. Over the integers, $(1-t^2)^2$ modulo nine is the indicator of $3\mid t$. Since $U\tr U=1440G'$ and nine divides both $1440$ and $468$,
+\[
+ \sum_{v\in U}v\tr v\bigl((va)^4-2(va)^2\bigr)\equiv0\pmod 9 .
+\]
+Again reduce $a_i^3=a_i$, which is valid over the integers for these lifts. Every coefficient is a multiple of three, and dividing by three gives the extra rows over $\F_3$.
+
+\emph{Elimination.} Eliminating the quartic monomials leaves rows supported on the quadratic ones. A quadratic rank of $406$ forces $a_i^2=0$ for every $i$, so $a=0$, a contradiction. The programs use a pseudorandom subset of $32\,000$ rows, including all $407$ isotropy rows and, for inputs $37$ and $38$, the extra rows. Only implications of the equations are used, so the choice of subset does not matter once the later tests succeed.
+
+\emph{Enumeration.} For the other inputs except $36$, prescribe a prefix of $13$ coordinates ($15$ for input $37$), using one sign when the prefix is nonzero and including the zero prefix.
+\begin{itemize}
+\item Compute the space of quadratic equations in which every product of two suffix coordinates has coefficient zero. For a fixed prefix these equations are affine linear in the suffix.
+\item Solve them over $\F_3$, enumerate the free variables, check the original quadratic rows, and discard the zero vector.
+\item For each survivor, count the rows of $U_a$, and test the integer identity~\eqref{eq:mom} whenever the count is $1092$.
+\end{itemize}
+
+\emph{Input $36$.} Flatten $S$ to a matrix whose $28$ columns are indexed by the last argument. A basis of its row space gives $14$ linear forms, and the square of each lies in the span of the retained quadratic equations. Thus $a$ lies in a subspace of dimension $14$, and we enumerate all $3^{14}$ of its vectors. For speed, take a basis matrix $K$ of the subspace and integer weights $w_v$, and form the ternary Fourier transform of the weights grouped by $vK$. The transform plus its conjugate at $t$ equals $3\sum_{vKt=0}w_v-\sum_vw_v$. The weights $1$ and then $v_j^2$ check the size and three diagonal entries; the counts are $3\,149\,280$, $413\,352$, $15\,356$ and $252$. Direct integer multiplication rejects the last $252$.
+
+\begin{proposition}\label{prop:det36}
+None of the $36$ general lattices admits a vector $a$ satisfying~\eqref{eq:mom} and~\eqref{eq:rest}.
+\end{proposition}
+
+\begin{proof}[Computation]
+In $29$ of the $36$ inputs the quadratic rank is $406$. The others are as follows; for input $36$ the size count is over the whole $14$-dimensional space.
+\[
+\begin{array}{rrrrrr}
+\toprule
+\text{input}&\text{linear rank}&\text{quadratic rank}&\text{pass quadratics}&\text{size }1092&\text{pass \eqref{eq:mom}}\\
+\midrule
+4&30420&367&157&68&0\\
+23&30690&400&0&0&0\\
+31&30052&313&82012&22848&0\\
+33&30419&253&224&0&0\\
+36&12509&106&\text{---}&3149280&0\\
+37&22301&106&36400&0&0\\
+38&28037&190&0&0&0\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+
+This finishes the case $\det L=36$, and with it the proof of Theorem~\ref{thm:main}.
+
+\appendix
+\section{Enumeration in the catalogue lattices}\label{app:enum}
+
+\emph{The lattice.} A catalogue entry $(d,x,t)$ has $x_1=1$. With $\epsilon_1$ the first coordinate vector, put
+\[
+ N_0=\{z\in\Z^{30}:z\tr x\equiv0\bmod d\},\qquad N=N_0+\Z h,\qquad h=x/d-g\epsilon_1,
+\]
+where $g\equiv x^2(d+1)/(2d)\pmod d$ for odd $d$, and $g\equiv x^2/(2d)+td/2$ for even $d$. Then $N_0^*=\Z^{30}+\Z x/d$.
+
+\emph{Characteristic vectors.} Since $\one$ is characteristic on $N_0$, a candidate satisfies $c-\one\in2N_0^*$. Up to sign, take $1\le k\le\lfloor d/2\rfloor$ and start $dc$ at $w_i=2(kx_i\bmod d)-d$; the residue $k=0$ only gives norms of at least $30$. Enumerate all shifts of the coordinates by multiples of $2d$ that reach squared length exactly $6d^2$. Shifting coordinate $i$ toward zero and past it costs $4d(d-|w_i|)$, and shifting it away from zero costs $4d(d+|w_i|)$; when $w_i=0$ both directions are included. At most one coordinate can reach magnitude $2d$, and a double shift reaches magnitude at least $3d$, so no other moves are possible. Finally require $(c,h)-h^2\in2\Z$. This is the characteristic condition on $N$, and by unimodularity it also gives membership in $N$. For $k=d/2$ retain one sign.
+
+\emph{Slices.} For the norm-three vectors, start at the nearest representatives of $kx\bmod d$ for $0\le k<d$ and shift each coordinate by $jd$ with $|j|\le2$, up to squared length $3d^2$. Retain $v$ when $(v,h)\in\Z$ and the slice conditions hold. This is complete because $N^*=N\subset N_0^*$.
+
+\section*{Data and verification}
+
+The repository accompanying this note contains every program and data file used. It relies on two classification theorems and, in rank $30$, on the published representatives~\cite{CTdata}.
+
+\emph{Rank $30$.} The package contains the $89\,366$ extracted lattices and the code that regenerates them from the two complete catalogue files, with checksums. Seven explicit left multipliers certify the inconsistencies over $\F_{101}$.
+
+\emph{Rank $28$.} The inputs are certified up to isometry using the published counts alone. The starting representatives came from the tables of Allombert and Chenevier~\cite{AC}.
+\begin{itemize}
+\item Each Gram matrix is integral and positive definite with determinant one. An integer enumeration with a fraction-free $LDL\tr$ decomposition excludes norms one and two.
+\item The $3360$ rows of $V$ have norm $12$ and are distinct up to sign. Each is even or characteristic in $\Lambda$, so each represents a doubled element of $L_+^*$. Exactly $1120$ are even, which rules out the exceptional type. As the counts match~\cite[Proposition~4]{Martinet}, the lists are complete.
+\item The histograms of the entries of the square of the $1120\times1120$ nonorthogonality matrix of the lines of $\Lambda$ are pairwise distinct. This verifies coverage of all $36$ classes.
+\end{itemize}
+No numerical rank threshold or solver status is used.
+
+\emph{Independent programs.} A second set of programs, written separately, recomputes the main steps from the raw data:
+\begin{itemize}
+\item Lemma~\ref{lem:theta}, from full $q$-series at the target weights $16$, $18$, $20$, $22$ and $26$;
+\item the neighbor convention, against the Gram matrices that the catalogue supplies for $12$ random classes;
+\item the rank-$28$ line sets, by exact enumeration, and the identities~\eqref{eq:tensor}, by $400$ random multilinear evaluations per input;
+\item every quadratic rank in the table, with a separate row generator and $\F_3$ elimination on all $51\,563$ rows;
+\item every enumeration, with a separate prefix solver and, for input $36$, a direct search of the $14$-dimensional space;
+\item the slices of Proposition~\ref{prop:det9}, by a rank test of the full system~\eqref{eq:slice} modulo $1\,000\,003$; the ten consistent orders of Remark~\ref{rem:modp} by exact rational elimination and a separate integer-programming solver.
+\end{itemize}
+All agree with the results above.
+
+\section*{Use of AI}
+
+GPT~6.3 Astra (OpenAI) found the proof and wrote a first note and the programs in \texttt{verify/}. Claude Opus~5.5 (Anthropic) audited the proof, wrote the independent checks in \texttt{verify/independent/} and drafted this text and its figure. The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{99}
+\bibitem{AC} B.~Allombert and G.~Chenevier, Unimodular hunting II, arXiv:2410.19569, 2024; tables at \url{https://gaetan.chenevier.perso.math.cnrs.fr/unimodular_lattices/index_uni_II.html}, accessed 15 December 2026.
+\bibitem{BV} R.~Bacher and B.~Venkov, R\'eseaux entiers unimodulaires sans racines en dimensions $27$ et $28$, in: J.~Martinet (ed.), \emph{R\'eseaux euclidiens, designs sph\'eriques et formes modulaires}, Monogr. Enseign. Math. \textbf{37}, Gen\`eve, 2001.
+\bibitem{BMV04} E.~Bannai, A.~Munemasa and B.~Venkov, The nonexistence of certain tight spherical designs, \emph{Algebra i Analiz} \textbf{16} (2004), no.~4, 1--23; English transl. \emph{St. Petersburg Math. J.} \textbf{16} (2005), 609--625.
+\bibitem{Borcherds} R.~E. Borcherds, Automorphic forms with singularities on Grassmannians, \emph{Invent. Math.} \textbf{132} (1998), 491--562.
+\bibitem{Bose63} R.~C. Bose, Strongly regular graphs, partial geometries and partially balanced designs, \emph{Pacific J. Math.} \textbf{13} (1963), 389--419; doi:10.2140/pjm.1963.13.389.
+\bibitem{BrTab} A.~E. Brouwer, \emph{Parameters of strongly regular graphs}, \url{https://aeb.win.tue.nl/graphs/srg/srgtab151-200.html}, accessed 16 December 2026.
+\bibitem{BvM} A.~E. Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and its Applications \textbf{182}, Cambridge University Press, Cambridge, 2022; doi:10.1017/9781009057226.
+\bibitem{CT} G.~Chenevier and O.~Ta\"ibi, Unimodular lattices of rank $29$ and related even genera of small determinant, arXiv:2601.19780, 2026.
+\bibitem{CTdata} G.~Chenevier and O.~Ta\"ibi, companion catalogue and neighbor data, \url{https://olitb.net/pro/uni29/}, accessed 15 December 2026.
+\bibitem{CS90} J.~H. Conway and N.~J.~A. Sloane, A new upper bound for the minimum of an integral lattice of determinant one, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{23} (1990), 383--387.
+\bibitem{CKPS} N.~Courtois, A.~Klimov, J.~Patarin and A.~Shamir, Efficient algorithms for solving overdefined systems of multivariate polynomial equations, in: \emph{Advances in Cryptology -- EUROCRYPT 2000}, Lecture Notes in Comput. Sci. \textbf{1807}, Springer, Berlin, 2000, 392--407.
+\bibitem{Del73} P.~Delsarte, An algebraic approach to the association schemes of coding theory, \emph{Philips Res. Rep. Suppl.} \textbf{10} (1973).
+\bibitem{DGS77} P.~Delsarte, J.-M. Goethals and J.~J. Seidel, Spherical codes and designs, \emph{Geom. Dedicata} \textbf{6} (1977), 363--388; doi:10.1007/BF03187604.
+\bibitem{Kneser} M.~Kneser, Klassenzahlen definiter quadratischer Formen, \emph{Arch. Math.} \textbf{8} (1957), 241--250.
+\bibitem{Koval} A.~Kova\v{l}, The Bannai--Munemasa--Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24449397}{doi:10.5281/zenodo.24449397}.
+\bibitem{KP225} A.~Kova\v{l} and D.~Plummer, There are no strongly regular graphs with parameters $(225,96,51,33)$ and $(261,84,39,21)$, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24905903}{doi:10.5281/zenodo.24905903}.
+\bibitem{Martinet} J.~Martinet, \emph{User's guide for tables of odd unimodular lattices without roots}, \url{https://jamartin.perso.math.cnrs.fr/Lattices/webunimododd.pdf}.
+\bibitem{MH} J.~Milnor and D.~Husemoller, \emph{Symmetric Bilinear Forms}, Springer, Berlin, 1973.
+\bibitem{Neu81} A.~Neumaier, New inequalities for the parameters of an association scheme, in: \emph{Combinatorics and Graph Theory} (Calcutta, 1980), Lecture Notes in Math. \textbf{885}, Springer, Berlin, 1981, 365--367; doi:10.1007/BFb0092282.
+\bibitem{Nikulin} V.~V. Nikulin, Integral symmetric bilinear forms and some of their applications, \emph{Math. USSR Izv.} \textbf{14} (1980), 103--167.
+\bibitem{PK} D.~Plummer and A.~Kova\v{l}, Four strongly regular graphs excluded by theta series of even unimodular lattices, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25258056}{doi:10.5281/zenodo.25258056}.
+\bibitem{Serre} J.-P. Serre, \emph{A Course in Arithmetic}, Springer, New York, 1973.
+\bibitem{Zagier} D.~Zagier, Elliptic modular forms and their applications, in: \emph{The 1-2-3 of Modular Forms}, Universitext, Springer, Berlin, 2008, 1--103.
+\end{thebibliography}
+
+\end{document}

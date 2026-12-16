@@ -1,0 +1,47 @@
+s1 rank 30708 quadratic 406
+s2 rank 30706 quadratic 406
+s3 rank 30706 quadratic 406
+s4 rank 30420 quadratic 367
+s5 rank 30706 quadratic 406
+s6 rank 30708 quadratic 406
+s7 rank 30708 quadratic 406
+s8 rank 30708 quadratic 406
+s9 rank 30708 quadratic 406
+s10 rank 30708 quadratic 406
+s11 rank 30706 quadratic 406
+s12 rank 30708 quadratic 406
+s13 rank 30706 quadratic 406
+s14 rank 30708 quadratic 406
+s15 rank 30706 quadratic 406
+s16 rank 30706 quadratic 406
+s17 rank 30708 quadratic 406
+s18 rank 30708 quadratic 406
+s19 rank 30706 quadratic 406
+s20 rank 30708 quadratic 406
+s21 rank 30706 quadratic 406
+s22 rank 30706 quadratic 406
+s23 rank 30690 quadratic 400
+s24 rank 30705 quadratic 406
+s25 rank 30706 quadratic 406
+s26 rank 30706 quadratic 406
+s27 rank 30708 quadratic 406
+s28 rank 30706 quadratic 406
+s29 rank 30706 quadratic 406
+s30 rank 30706 quadratic 406
+s31 rank 30052 quadratic 313
+s32 rank 30572 quadratic 406
+s33 rank 30419 quadratic 253
+s36 rank 12509 quadratic 106
+s37 rank 22301 quadratic 106
+s38 rank 28037 quadratic 190
+end 4 13 247 367 14349064 157 68
+end 23 13 280 400 14348907 0 0
+end 31 13 193 313 14437479 82012 22848
+end 33 13 133 253 14349131 224 0
+R (14, 28) ranks 106 106 0
+size 3149280
+sq 413352
+sq 15356
+sq 252
+end 37 15 15 106 2428485 36400 0
+end 38 13 70 190 14348907 0 0

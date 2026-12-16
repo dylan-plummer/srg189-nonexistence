@@ -1,0 +1,6 @@
+end 4 14 262 367 4783126 157 68 68 distinct projective size hits
+end 23 14 295 400 4782969 0 0 0 distinct projective size hits
+end 31 14 208 313 4871541 82012 22848 22848 distinct projective size hits
+end 33 14 148 253 4783193 224 0 0 distinct projective size hits
+end 37 16 28 106 567949 36400 0 0 distinct projective size hits
+end 38 14 85 190 4782969 0 0 0 distinct projective size hits

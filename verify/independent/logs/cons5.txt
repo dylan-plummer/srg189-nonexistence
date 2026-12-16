@@ -1,0 +1,33 @@
+b610978_1 n=315 rankQ(A)=315 rankQ(A|b)=315 rank_p(A)=315 CONS_Q
+b610978_2 n=315 rankQ(A)=315 rankQ(A|b)=315 rank_p(A)=315 CONS_Q
+b611391_1 n=315 rankQ(A)=315 rankQ(A|b)=315 rank_p(A)=315 CONS_Q
+b611391_2 n=315 rankQ(A)=315 rankQ(A|b)=315 rank_p(A)=315 CONS_Q
+b613992_1 n=315 rankQ(A)=315 rankQ(A|b)=315 rank_p(A)=315 CONS_Q
+b613992_2 n=315 rankQ(A)=315 rankQ(A|b)=315 rank_p(A)=315 CONS_Q
+b613993_1 n=315 rankQ(A)=293 rankQ(A|b)=293 rank_p(A)=293 CONS_Q
+b613993_2 n=315 rankQ(A)=293 rankQ(A|b)=293 rank_p(A)=293 CONS_Q
+b614918_1 n=315 rankQ(A)=314 rankQ(A|b)=314 rank_p(A)=314 CONS_Q
+b614918_2 n=315 rankQ(A)=314 rankQ(A|b)=314 rank_p(A)=314 CONS_Q
+
+uniq.gp:
+b610978_1.sys kerdim=0 sol01=36/315 denoms=7 minz=-19/7 maxz=12/7
+b610978_2.sys kerdim=0 sol01=36/315 denoms=7 minz=-19/7 maxz=12/7
+b611391_1.sys kerdim=0 sol01=234/315 denoms=1 minz=-15 maxz=3
+b611391_2.sys kerdim=0 sol01=234/315 denoms=1 minz=-15 maxz=3
+b613992_1.sys kerdim=0 sol01=204/315 denoms=1 minz=-5 maxz=3
+b613992_2.sys kerdim=0 sol01=204/315 denoms=1 minz=-5 maxz=3
+b614918_1.sys kerdim=1 sol01=165/315 denoms=1 minz=-3 maxz=4
+b614918_2.sys kerdim=1 sol01=165/315 denoms=1 minz=-3 maxz=4
+b613993_1.sys kerdim=22 sol01=189/315 denoms=3 minz=-8/3 maxz=8/3
+
+zo.py (presolve off, symmetry off):
+b610978_1.sys 315 INFEASIBLE 0.1
+b610978_2.sys 315 INFEASIBLE 0.1
+b611391_1.sys 315 INFEASIBLE 0.1
+b611391_2.sys 315 INFEASIBLE 0.1
+b613992_1.sys 315 INFEASIBLE 0.1
+b613992_2.sys 315 INFEASIBLE 0.1
+b613993_1.sys 315 INFEASIBLE 0.1
+b613993_2.sys 315 INFEASIBLE 0.1
+b614918_1.sys 315 INFEASIBLE 0.0
+b614918_2.sys 315 INFEASIBLE 0.1

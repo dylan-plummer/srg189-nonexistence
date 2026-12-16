@@ -1,0 +1,16 @@
+/tmp/srg189corpus/a.gz: OK
+/tmp/srg189corpus/b.gz: OK
+lines 2692703 count 616630 maxd 1431 t 86047 neg 0
+616630 exceptional 92488 double 10952 time 44.1839
+b matches the saved extract
+10000000 exceptional 1196 double 0 time 19.3414
+20000000 exceptional 5117 double 0 time 39.4724
+30000000 exceptional 10644 double 0 time 59.9388
+40000000 exceptional 21727 double 0 time 80.475
+50000000 exceptional 35684 double 4 time 100.64
+60000000 exceptional 61863 double 11 time 121.524
+70000000 exceptional 126471 double 12 time 141.699
+80000000 exceptional 3200208 double 6900 time 163.063
+lines 81706477 count 81706477 maxd 714 t 11210664 neg 0
+81706477 exceptional 4429936 double 78414 time 167.652
+a matches the saved extract

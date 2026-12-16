@@ -1,0 +1,7 @@
+xl_31.bin rank 30052 quadratic 313 time 780.7
+xl_23.bin rank 30690 quadratic 400 time 778.6
+xl_36.bin rank 12509 quadratic 106 time 490.2
+xl_4.bin rank 30420 quadratic 367 time 739.3
+xl_37.bin rank 22301 quadratic 106 time 613.2
+xl_33.bin rank 30419 quadratic 253 time 652.2
+xl_38.bin rank 28037 quadratic 190 time 646.0

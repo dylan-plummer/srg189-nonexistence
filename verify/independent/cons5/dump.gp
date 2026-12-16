@@ -1,0 +1,13 @@
+dumpsys(tag,G,V,e,f)={my(a=e~*G*V,b=f~*G*V,idx=List(),n,S,H,Bm,A,bb,rA,rAb,F);
+ for(k=1,#V,if(b[k]==0&&abs(a[k])==1,listput(idx,k)));
+ n=#idx; S=matrix(30,n,i,j,a[idx[j]]*V[i,idx[j]]);
+ H=3*S~*G*S-matrix(n,n,i,j,1);
+ Bm=matrix(n,n,i,j,H[i,j]==-4);
+ A=matconcat([H; matrix(n,n,i,j,H[i,j]^2); 3*matid(n)+Bm; vector(n,i,1)]);
+ bb=concat([vector(n,i,0), vector(n,i,432), vector(n,i,3), [189]])~;
+ rA=matrank(A); rAb=matrank(matconcat([A,bb]));
+ print(tag," n=",n," rankQ(A)=",rA," rankQ(A|b)=",rAb," rank_p(A)=",matrank(Mod(A,1000003))," ", if(rAb>rA,"INC_Q","CONS_Q"));
+ F=Str(tag,".sys"); write(F,n); write(F,H);};
+run(line,d,t,x)={my(GB=nei(d,x,t),G=GB[1],C,e,f,V);
+ V=qfminim(G,3,,0); C=charlines(G); e=(C[,1]+C[,2])/2; f=(C[,1]-C[,2])/2;
+ dumpsys(Str(line,"_1"),G,V[3],e,f); dumpsys(Str(line,"_2"),G,V[3],f,e);};
