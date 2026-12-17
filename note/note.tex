@@ -37,7 +37,7 @@
 \author{Anton Kova\v{l}}
 \address{AI Lead, V\'UB banka, Bratislava, Slovakia\newline ORCID 0009-0009-3182-6626}
 \email{akoval@pobox.sk}
-\date{Draft, 17 December 2026}
+\date{Version 1.0, 17 December 2026}
 
 \subjclass[2020]{05E30, 11H06, 11F27, 05B25}
 \keywords{strongly regular graph, partial geometry, nonexistence, unimodular lattice, theta series, discriminant form}
@@ -445,7 +445,7 @@ where $g\equiv x^2(d+1)/(2d)\pmod d$ for odd $d$, and $g\equiv x^2/(2d)+td/2\pmo
 
 \section*{Data and verification}
 
-The repository accompanying this note contains every program and data file used. It relies on two classification theorems and, in rank $30$, on the published representatives~\cite{CTdata}.
+The repository \url{https://github.com/dylan-plummer/srg189-nonexistence}, archived at \url{https://doi.org/10.5281/zenodo.25336374}, contains every program and data file used. It relies on two classification theorems and, in rank $30$, on the published representatives~\cite{CTdata}.
 
 \emph{Rank $30$.} The package contains the $89\,366$ extracted lattices and the code that regenerates them from the two complete catalogue files, with checksums. Seven explicit left multipliers certify the inconsistencies over $\F_{101}$.
 
@@ -468,7 +468,7 @@ No numerical rank threshold or solver status is used.
 \end{itemize}
 All agree with the results above.
 
-\emph{The second author's check.} Using only the text and the data files, and none of the programs above, the second author re-derived every step of the hand proof, including Appendix~\ref{app:enum}. Lemma~\ref{lem:theta} was recomputed from the Gram matrices of the root lattices, and shadow theory gives the same numbers of vectors of norms three and four. In rank $28$, his own programs certify the $36$ Gram matrices (determinant one, minimum three, $1120+2240$ lines, pairwise non-isometric), verify~\eqref{eq:tensor} on all $994\,266$ multisets for all $36$ inputs, and reproduce every quadratic rank and every count in the table of Proposition~\ref{prop:det36}, with all $51\,563$ rows; planted solutions are found. Input $36$ was finished by the second argument above.
+\emph{The second author's check.} Using only the text and the data files, and none of the programs above, the second author re-derived every step of the hand proof, including Appendix~\ref{app:enum}. Lemma~\ref{lem:theta} was recomputed from the Gram matrices of the root lattices, and shadow theory gives the same numbers of vectors of norms three and four. In rank $28$, the second author's programs certify the $36$ Gram matrices (determinant one, minimum three, $1120+2240$ lines, pairwise non-isometric), verify~\eqref{eq:tensor} on all $994\,266$ multisets for all $36$ inputs, and reproduce every quadratic rank and every count in the table of Proposition~\ref{prop:det36}, with all $51\,563$ rows; planted solutions are found. Input $36$ was finished by the second argument above.
 
 \emph{Scope.} The rank-$30$ computation, namely the extraction of the $89\,366$ lattices from the catalogue and Proposition~\ref{prop:det9}, was carried out only on the first author's side, by the two sets of programs described above. The second author ran the enumeration of Appendix~\ref{app:enum} on $324$ of the extracted lattices. To test the extraction itself, which rests on one enumerator, the independent programs also counted the characteristic lines of norm six, as short vectors of $2N+\Z c$, in a pseudorandom sample of $19\,971$ lattices of file $a$ and $5\,137$ of file $b$; of these, $23\,262$ have no such line, $1\,746$ have one and $100$ have two. The counts agree with the enumerator of Appendix~\ref{app:enum} on every sampled lattice, and the $100$ with two lines are all among the extracted lattices.
 

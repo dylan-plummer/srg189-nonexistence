@@ -1,6 +1,8 @@
 # There is no strongly regular graph with parameters (189, 60, 27, 15)
 
-Dylan Plummer and Anton Kovaľ, draft of 17 December 2026. Preprint: [`note/note.pdf`](note/note.pdf).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25336374.svg)](https://doi.org/10.5281/zenodo.25336374)
+
+Dylan Plummer and Anton Kovaľ. Version 1.0, 17 December 2026. Archived at [doi:10.5281/zenodo.25336374](https://doi.org/10.5281/zenodo.25336374). Preprint: [`note/note.pdf`](note/note.pdf).
 
 ## Result
 
