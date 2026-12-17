@@ -5,7 +5,7 @@
 \usepackage{amssymb,amsmath,mathtools}
 \usepackage{booktabs}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={There is no strongly regular graph with parameters (189,60,27,15)},pdfauthor={Dylan Plummer}}
+\hypersetup{pdftitle={There is no strongly regular graph with parameters (189,60,27,15)},pdfauthor={Dylan Plummer, Anton Koval'}}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[section]{placeins}
@@ -34,7 +34,10 @@
 \author{Dylan Plummer}
 \address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
 \email{dylan.plummer@case.edu}
-\date{Draft, 16 December 2026}
+\author{Anton Kova\v{l}}
+\address{AI Lead, V\'UB banka, Bratislava, Slovakia\newline ORCID 0009-0009-3182-6626}
+\email{akoval@pobox.sk}
+\date{Draft, 17 December 2026}
 
 \subjclass[2020]{05E30, 11H06, 11F27, 05B25}
 \keywords{strongly regular graph, partial geometry, nonexistence, unimodular lattice, theta series, discriminant form}
@@ -76,7 +79,7 @@ Figure~\ref{fig:roadmap} shows the structure of the argument.
 \item \emph{Section~\ref{sec:theta}, determinant thirty-six.} Contracting harmonic coset theta series against those of small root lattices gives scalar modular forms of weight $26$. This fixes the shortest shells of $L^*$ and gives an exact fourth-moment identity.
 \item \emph{Section~\ref{sec:ternary}.} Modulo three the identity becomes a degree-four condition on a hyperplane in a unimodular lattice of rank $28$. A tensor identity of these lattices lowers its degree.
 \end{itemize}
-All computations were replayed in full, and the main steps were recomputed by separately written programs (see Data and verification).
+All computations were replayed in full, and the main steps were recomputed by separately written programs. The second author checked the hand proof and the rank-$28$ computation independently; the rank-$30$ computation was run only on the first author's side, with two separately written sets of programs (see Data and verification).
 
 \begin{figure}[t]
 \centering
@@ -131,7 +134,7 @@ By Lemma~\ref{lem:lower} the exponent of $p^\perp$ divides $18$.
 
 \emph{The $3$-part.} If $[y]$ lies in the $3$-part, then $9y\in L$, so $81y^2$ is even; as $9y^2$ is an integer, it is even. So $3[y]$ is isotropic and hence zero. The anisotropic ternary part therefore has dimension at most two over $\F_3$, since a quadratic form over $\F_3$ in three or more variables is isotropic by the Chevalley--Warning theorem~\cite[Ch.~I]{Serre}.
 
-\emph{The $2$-part.} It has exponent two and integral norms, so its bilinear form is alternating and every nonzero class has norm $1$. If it had dimension at least four, it would contain two independent orthogonal classes, and their sum would be isotropic. Hence it has dimension zero or two.
+\emph{The $2$-part.} It has exponent two. Its norms are integral: for $[y]$ in the $2$-part, $2y\in L$, so $4y^2$ is even, and $9y^2$ is an integer by Lemma~\ref{lem:lower}. Hence its bilinear form is alternating and every nonzero class has norm $1$. If it had dimension at least four, it would contain two independent orthogonal classes, and their sum would be isotropic. Hence it has dimension zero or two.
 
 \emph{Gauss sums.} By Milgram's formula~\cite{MH} the normalized Gauss sum of $D$ is $\exp(2\pi i\cdot28/8)=-1$. The factor $\langle p\rangle$ contributes $i$. The binary part contributes $1$ or $-1$. An anisotropic ternary line contributes $i$ or $-i$, according as its norm is $2/3$ or $4/3$, and an anisotropic ternary plane contributes $-1$. The only products equal to $-1$ are the two listed.
 \end{proof}
@@ -209,7 +212,7 @@ For no unimodular lattice of rank $30$ with empty root system and no vectors of 
 \end{proposition}
 
 \begin{proof}[Computation]
-By~\cite[Theorem~B]{CT} there are exactly $82\,323\,107$ isometry classes of such lattices, and~\cite{CTdata} gives a representative of each as a Kneser neighbor~\cite{Kneser} of $\Z^{30}$. File $a$ (\texttt{X30\_no1\_empty\_trivaut}) holds the classes with trivial reduced isometry group. File $b$ holds the entries with empty root system of \texttt{X30\_no1\_empty\_A1\_A2\_nontrivaut}. The two counts sum to the total of Theorem~B.
+By~\cite[Theorem~B]{CT} there are exactly $82\,323\,107$ isometry classes of such lattices, and~\cite{CTdata} gives a representative of each as a Kneser neighbor~\cite{Kneser} of $\Z^{30}$. File $a$ (\texttt{X30\_no1\_empty\_trivaut}) holds the classes with trivial reduced isometry group. File $b$ holds the entries with empty root system of \texttt{X30\_no1\_empty\_A1\_A2\_nontrivaut}. The two counts sum to the total of Theorem~B. By the same theorem these lattices are distinguished by their invariant of Bacher and Venkov, which both files record; the $82\,323\,107$ recorded invariants are pairwise distinct, so the two files contain every class exactly once.
 
 In each lattice we enumerate the characteristic vectors of norm six and, when there are exactly two lines, the slice for both orders; Appendix~\ref{app:enum} describes the enumeration. Every slice examined has size $315$.
 \[
@@ -283,7 +286,7 @@ Every series is holomorphic at infinity.
 \[
  f_2+48f_1-\bigl([q^2]E_{26}+48[q]E_{26}\bigr)f_0=0 .
 \]
-A nonzero vector on one of our eight shells first contributes at $q^2$ or later. The table gives, for each contributing class, three times the norms of the matched classes, then the multiplicity after a vertical bar; a dash means no contribution through $q^2$. Column~(ii) already adds the two extensions.
+A nonzero vector on one of our eight shells first contributes at $q^2$ or later. Vectors of $L^*$ beyond the listed shells have norm at least two more than the shell of their class, so they enter only from $q^3$ on. The table gives, for each contributing class, three times the norms of the matched classes, then the multiplicity after a vertical bar; a dash means no contribution through $q^2$. Column~(ii) already adds the two extensions.
 \[
 \begin{array}{cccc}
  \toprule
@@ -330,7 +333,7 @@ Now polarize over the rationals before reducing modulo three. The radial term co
 
 \section{A ternary hyperplane in rank 28}\label{sec:ternary}
 
-\emph{The lattices.} The lattice $L_+$ is even of determinant four, and its dual consists of the classes $t(p+b)+u$ with $t\in\F_3$ and $u\in D_2$, now including $u=0$. By the shells above, $L_+^*$ has minimum at least three. Adjoining any nonzero binary class to $L_+$ gives an odd unimodular lattice $\Lambda$ of rank $28$ with even sublattice $L_+$ and minimum at least three. Choose a class represented in $Y$, so that the minimum is exactly three.
+\emph{The lattices.} The lattice $L_+$ is even of determinant four, and its dual consists of the classes $t(p+b)+u$ with $t\in\F_3$ and $u\in D_2$, now including $u=0$. By the shells above, $L_+^*$ has minimum at least three. Adjoining any nonzero binary class to $L_+$ gives an odd unimodular lattice $\Lambda$ of rank $28$ with even sublattice $L_+$ and minimum at least three.
 
 By~\cite{BV} (see also~\cite{Martinet}, Theorem~3) there are $38$ such lattices: $36$ general and $2$ exceptional. The exceptional ones have a characteristic vector of norm four, whose half has norm one in the shadow $L_+^*\setminus\Lambda$~\cite{CS90}, so only the general ones are relevant. By~\cite[Proposition~4]{Martinet} each general lattice has $1120$ lines of norm three in $\Lambda$ and $3360$ in $L_+^*$. We number the $36$ general lattices as \emph{inputs} $1$--$33$, $36$, $37$, $38$, following the order of the $38$ records of~\cite{AC} with the exceptional records $34$ and $35$ removed.
 
@@ -369,11 +372,11 @@ The identities~\eqref{eq:tensor} are verified by computation. Here is a recipe f
 \end{itemize}
 The identity is checked on all $994\,266$ multisets of six indices with no index more than twice. For an index repeated three or more times, the left side reduces by $t^3=t$ to an entry of $T_4$ or of $T_2=U\tr U=1440G'\equiv0$. On the right, the terms with a remaining triple vanish, and the others occur with multiplicity divisible by three.
 
-Use $1-(va)^2$ as the indicator of $va=0$. Then~\eqref{eq:rest} and~\eqref{eq:tensor} give $T_6(a,a,x_1,\dots,x_4)=0$ for $x_j\in a^\perp$. Since $a$ is isotropic, the only surviving terms are the six products of a pairing $I(x_i,x_j)$ with $\beta_a$ on the other two arguments. The pairing restricted to $a^\perp$ has rank $26$, so take a diagonal basis of it.
+Use $1-(va)^2$ as the indicator of $va=0$. Then~\eqref{eq:rest} and~\eqref{eq:tensor} give $T_6(a,a,x_1,\dots,x_4)=0$ for $x_j\in a^\perp$. Since $a$ is isotropic, the only surviving terms are the six products of a pairing $I(x_i,x_j)$ with $\beta_a$ on the other two arguments. The pairing restricted to $a^\perp$ has radical $\langle a\rangle$. Choose a complement of $\langle a\rangle$ in $a^\perp$; the pairing is nondegenerate on it, of rank $26$, so take a diagonal basis of it.
 \begin{itemize}
 \item Evaluating at $i,i,j,k$, with three distinct indices and $I_{ii}\ne0$, kills every off-diagonal entry of $\beta_a$.
 \item Evaluating at $i,i,j,j$ gives $I_{ii}(\beta_a)_{jj}+I_{jj}(\beta_a)_{ii}=0$. Using three nonisotropic basis vectors kills each diagonal entry.
-\item The entries involving the radical $a$ vanish by pairing with a nonisotropic vector.
+\item The entries involving $a$ itself vanish: evaluating at $a,i,i,y$, where $y$ is $a$ or a basis vector other than $i$, leaves only $I_{ii}\beta_a(a,y)=0$, since $a$ pairs to zero with $a^\perp$.
 \end{itemize}
 \end{proof}
 
@@ -387,7 +390,7 @@ of which we keep the $51\,156$ with $i\le k$ and $j\le l$. Also impose $a\tr a=0
 \[
  \sum_{v\in U}v\tr v\bigl((va)^4-2(va)^2\bigr)\equiv0\pmod 9 .
 \]
-Again reduce $a_i^3=a_i$, which is valid over the integers for these lifts. Every coefficient is a multiple of three, and dividing by three gives the extra rows over $\F_3$.
+Here $U=VM$ is the integer matrix, not its reduction. Again reduce $a_i^3=a_i$, which is valid over the integers for these lifts. Every coefficient is then a multiple of three. Indeed, $t^4\equiv t^2\pmod3$, so modulo three the left side equals $-\sum_vv\tr v(va)^2$, which is a contraction of $T_4=0$; it therefore vanishes at every $a\in\F_3^{28}$, and the reduced polynomial, being determined by its values, has all coefficients divisible by three. Dividing by three gives the extra rows over $\F_3$.
 
 \emph{Elimination.} Eliminating the quartic monomials leaves rows supported on the quadratic ones. A quadratic rank of $406$ forces $a_i^2=0$ for every $i$, so $a=0$, a contradiction. The programs use a pseudorandom subset of $32\,000$ rows, including all $407$ isotropy rows and, for inputs $37$ and $38$, the extra rows. Only implications of the equations are used, so the choice of subset does not matter once the later tests succeed.
 
@@ -398,14 +401,16 @@ Again reduce $a_i^3=a_i$, which is valid over the integers for these lifts. Ever
 \item For each survivor, count the rows of $U_a$, and test the integer identity~\eqref{eq:mom} whenever the count is $1092$.
 \end{itemize}
 
-\emph{Input $36$.} Flatten $S$ to a matrix whose $28$ columns are indexed by the last argument. A basis of its row space gives $14$ linear forms, and the square of each lies in the span of the retained quadratic equations. Thus $a$ lies in a subspace of dimension $14$, and we enumerate all $3^{14}$ of its vectors. For speed, take a basis matrix $K$ of the subspace and integer weights $w_v$, and form the ternary Fourier transform of the weights grouped by $vK$. The transform plus its conjugate at $t$ equals $3\sum_{vKt=0}w_v-\sum_vw_v$. The weights $1$ and then $v_j^2$ check the size and three diagonal entries; the counts are $3\,149\,280$, $413\,352$, $15\,356$ and $252$. Direct integer multiplication rejects the last $252$.
+\emph{Input $36$.} The form $S$ of Lemma~\ref{lem:tensor} is determined only up to adding $c$ times the symmetrized $I\otimes I$, and every $c\in\F_3$ satisfies~\eqref{eq:tensor}, since each perfect matching of the six arguments then occurs three times. Flatten $S$ to a $784\times28$ matrix whose columns are indexed by the last argument. For exactly one of the three values of $c$ this matrix has rank $14$, and for the other two it has rank $28$; in our basis the first is the normalization $S_{1122}=0$ of the recipe. A basis of the row space of the rank-$14$ flattening gives $14$ linear forms, and the square of each lies in the span of the retained quadratic equations. Only this membership is used, and it is checked directly; how the forms were found plays no role. Thus $a$ lies in a subspace of dimension $14$, and we enumerate all $3^{14}$ of its vectors. For speed, take a basis matrix $K$ of the subspace and integer weights $w_v$, and form the ternary Fourier transform of the weights grouped by $vK$. The transform plus its conjugate at $t$ equals $3\sum_{vKt=0}w_v-\sum_vw_v$. The weights $1$ and then $v_j^2$ check the size and three diagonal entries; the counts are $3\,149\,280$, $413\,352$, $15\,356$ and $252$. Direct integer multiplication rejects the last $252$.
+
+The second author finished this input in another way. The span of the $106$ quadratic equations contains the squares of $13$ linear forms, so $a$ lies in a space of dimension $15$. Of its vectors, $2\,001\,510$ up to sign have $\#U_a=1092$, and none satisfies~\eqref{eq:mom}.
 
 \begin{proposition}\label{prop:det36}
 None of the $36$ general lattices admits a vector $a$ satisfying~\eqref{eq:mom} and~\eqref{eq:rest}.
 \end{proposition}
 
 \begin{proof}[Computation]
-In $29$ of the $36$ inputs the quadratic rank is $406$. The others are as follows; for input $36$ the size count is over the whole $14$-dimensional space.
+In $29$ of the $36$ inputs the quadratic rank is $406$. The others are as follows. Here ``linear rank'' is the rank of the system on all $31\,087$ monomials, and for input $36$ the size count is over the whole $14$-dimensional space.
 \[
 \begin{array}{rrrrrr}
 \toprule
@@ -432,9 +437,9 @@ This finishes the case $\det L=36$, and with it the proof of Theorem~\ref{thm:ma
 \[
  N_0=\{z\in\Z^{30}:z\tr x\equiv0\bmod d\},\qquad N=N_0+\Z h,\qquad h=x/d-g\epsilon_1,
 \]
-where $g\equiv x^2(d+1)/(2d)\pmod d$ for odd $d$, and $g\equiv x^2/(2d)+td/2$ for even $d$. Then $N_0^*=\Z^{30}+\Z x/d$.
+where $g\equiv x^2(d+1)/(2d)\pmod d$ for odd $d$, and $g\equiv x^2/(2d)+td/2\pmod d$ for even $d$. Changing $g$ by $d$ changes $h$ by $d\epsilon_1\in N_0$, so $N$ depends only on $g$ modulo $d$. Then $N_0^*=\Z^{30}+\Z x/d$.
 
-\emph{Characteristic vectors.} Since $\one$ is characteristic on $N_0$, a candidate satisfies $c-\one\in2N_0^*$. Up to sign, take $1\le k\le\lfloor d/2\rfloor$ and start $dc$ at $w_i=2(kx_i\bmod d)-d$; the residue $k=0$ only gives norms of at least $30$. Enumerate all shifts of the coordinates by multiples of $2d$ that reach squared length exactly $6d^2$. Shifting coordinate $i$ toward zero and past it costs $4d(d-|w_i|)$, and shifting it away from zero costs $4d(d+|w_i|)$; when $w_i=0$ both directions are included. At most one coordinate can reach magnitude $2d$, and a double shift reaches magnitude at least $3d$, so no other moves are possible. Finally require $(c,h)-h^2\in2\Z$. This is the characteristic condition on $N$, and by unimodularity it also gives membership in $N$. For $k=d/2$ retain one sign.
+\emph{Characteristic vectors.} Since $\one$ is characteristic on $N_0$, a candidate satisfies $c-\one\in2N_0^*$. Up to sign, take $1\le k\le\lfloor d/2\rfloor$ and start $dc$ at $w_i=2(kx_i\bmod d)-d$; the residue $k=0$ only gives norms of at least $30$. Enumerate all shifts of the coordinates by multiples of $2d$ that reach squared length exactly $6d^2$. Shifting coordinate $i$ toward zero and past it costs $4d(d-|w_i|)$, and shifting it away from zero costs $4d(d+|w_i|)$; when $w_i=0$ both directions are included. When $|w_i|=d$ the inward move only changes the sign of the coordinate and costs nothing; it is included like any other move. At most one coordinate can reach magnitude $2d$, and a double shift reaches magnitude at least $3d$, so no other moves are possible. Finally require $(c,h)-h^2\in2\Z$. This is the characteristic condition on $N$, and by unimodularity it also gives membership in $N$. For $k=d/2$ retain one sign.
 
 \emph{Slices.} For the norm-three vectors, start at the nearest representatives of $kx\bmod d$ for $0\le k<d$ and shift each coordinate by $jd$ with $|j|\le2$, up to squared length $3d^2$. Retain $v$ when $(v,h)\in\Z$ and the slice conditions hold. This is complete because $N^*=N\subset N_0^*$.
 
@@ -452,7 +457,7 @@ The repository accompanying this note contains every program and data file used.
 \end{itemize}
 No numerical rank threshold or solver status is used.
 
-\emph{Independent programs.} A second set of programs, written separately, recomputes the main steps from the raw data:
+\emph{Independent programs.} A second set of programs of the first author, written separately, recomputes the main steps from the raw data:
 \begin{itemize}
 \item Lemma~\ref{lem:theta}, from full $q$-series at the target weights $16$, $18$, $20$, $22$ and $26$;
 \item the neighbor convention, against the Gram matrices that the catalogue supplies for $12$ random classes;
@@ -463,9 +468,17 @@ No numerical rank threshold or solver status is used.
 \end{itemize}
 All agree with the results above.
 
+\emph{The second author's check.} Using only the text and the data files, and none of the programs above, the second author re-derived every step of the hand proof, including Appendix~\ref{app:enum}. Lemma~\ref{lem:theta} was recomputed from the Gram matrices of the root lattices, and shadow theory gives the same numbers of vectors of norms three and four. In rank $28$, his own programs certify the $36$ Gram matrices (determinant one, minimum three, $1120+2240$ lines, pairwise non-isometric), verify~\eqref{eq:tensor} on all $994\,266$ multisets for all $36$ inputs, and reproduce every quadratic rank and every count in the table of Proposition~\ref{prop:det36}, with all $51\,563$ rows; planted solutions are found. Input $36$ was finished by the second argument above.
+
+\emph{Scope.} The rank-$30$ computation, namely the extraction of the $89\,366$ lattices from the catalogue and Proposition~\ref{prop:det9}, was carried out only on the first author's side, by the two sets of programs described above. The second author ran the enumeration of Appendix~\ref{app:enum} on $324$ of the extracted lattices. To test the extraction itself, which rests on one enumerator, the independent programs also counted the characteristic lines of norm six, as short vectors of $2N+\Z c$, in a pseudorandom sample of $19\,971$ lattices of file $a$ and $5\,137$ of file $b$; of these, $23\,262$ have no such line, $1\,746$ have one and $100$ have two. The counts agree with the enumerator of Appendix~\ref{app:enum} on every sampled lattice, and the $100$ with two lines are all among the extracted lattices.
+
+\section*{Contributions}
+
+The proof and the programs in \texttt{verify/} are due to the first author, found with GPT~6.3 Astra. The second author contributed the lattice method and the ledger of attempts from which this work started, and checked the hand proof and the rank-$28$ computation independently. The rank-$30$ computation was carried out by the first author.
+
 \section*{Use of AI}
 
-GPT~6.3 Astra (OpenAI) found the proof and wrote a first note and the programs in \texttt{verify/}. Claude Opus~5.5 (Anthropic) audited the proof, wrote the independent checks in \texttt{verify/independent/} and drafted this text and its figure. The author has verified every proof and every computational claim.
+GPT~6.3 Astra (OpenAI) found the proof and wrote a first note and the programs in \texttt{verify/}. Claude Opus~5.5 (Anthropic) audited the proof, wrote the independent checks in \texttt{verify/independent/} and drafted this text and its figure. The first author has verified every proof and every computational claim. The second author's checks were carried out with Claude Fable (Anthropic), for the proof, and Claude Opus~5.5 (Anthropic), for the rank-$28$ programs.
 
 \begin{thebibliography}{99}
 \bibitem{AC} B.~Allombert and G.~Chenevier, Unimodular hunting II, arXiv:2410.19569, 2024; tables at \url{https://gaetan.chenevier.perso.math.cnrs.fr/unimodular_lattices/index_uni_II.html}, accessed 15 December 2026.

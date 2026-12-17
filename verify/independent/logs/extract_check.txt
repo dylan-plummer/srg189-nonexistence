@@ -1,0 +1,6 @@
+Extraction and completeness checks (verify/independent/extract_check/run.sh), 17 December 2026
+b: sampled 5137, disagreements 0, lines 0/1/2: 4358/697/82
+b: two-line sampled lattices in the extract: 82 of 82
+a: sampled 19971, disagreements 0, lines 0/1/2: 18904/1049/18
+a: two-line sampled lattices in the extract: 18 of 18
+invariants: a 81706477, b 616630, distinct 82323107

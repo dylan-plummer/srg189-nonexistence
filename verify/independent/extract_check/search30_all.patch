@@ -1,0 +1,10 @@
+71c71
+<  if(x.words.size()>=2){
+---
+>  {
+75,76c75,76
+<      for(int t:x.x)cout<<" "<<t;
+<      for(auto&v:x.words)for(int t:v)cout<<" "<<t;
+---
+>      
+>      

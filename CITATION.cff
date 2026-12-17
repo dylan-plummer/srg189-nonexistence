@@ -5,6 +5,9 @@ authors:
   - family-names: Plummer
     given-names: Dylan
     orcid: "https://orcid.org/0000-0002-8901-5369"
-date-released: 2026-12-16
+  - family-names: "Kovaľ"
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0009-3182-6626"
+date-released: 2026-12-17
 license: CC-BY-4.0
 repository-code: "https://github.com/dylan-plummer/srg189-nonexistence"

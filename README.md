@@ -1,6 +1,6 @@
 # There is no strongly regular graph with parameters (189, 60, 27, 15)
 
-Dylan Plummer, 16 December 2026. Preprint: [`note/note.pdf`](note/note.pdf).
+Dylan Plummer and Anton Kovaľ, draft of 17 December 2026. Preprint: [`note/note.pdf`](note/note.pdf).
 
 ## Result
 
@@ -75,6 +75,11 @@ SymPy (zlib headers for the catalogue scan). The independent checks also need PA
 
 GPT 6.3 Astra (OpenAI) found the proof and wrote a first note and the programs in `verify/`. Claude Opus 5.5 (Anthropic)
 audited the proof, wrote the independent checks in `verify/independent/` and drafted the note.
+
+A. Kovaľ contributed the lattice method and the ledger of attempts from which this work started. He checked the hand proof
+and the rank-28 computation independently, from the text and data files only, with Claude Fable (the proof) and Claude
+Opus 5.5 (the rank-28 programs). The rank-30 computation was run only on D. Plummer's side, with the two sets of programs
+in `verify/rank30/` and `verify/independent/`.
 
 ## License
 
